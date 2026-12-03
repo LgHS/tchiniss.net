@@ -17,6 +17,7 @@ const COULEUR_FREQUENCE_DEFAUT = "#9ca3af";
 
 const COULEUR_SITE_MULTIPLE = "#a855f7";
 const COULEUR_LIEN = "#db2777";
+const URL_ANALYZER_NODE = "https://analyzer.on8ar.eu/#/nodes/";
 const RAYON_PAR_DEFAUT_M = 700;
 const RAYON_MIN_PIXELS = 6;
 
@@ -78,6 +79,9 @@ function contenuRelais(relais, relaisParId, masquerLigneBridge) {
   let html = lignes.join("<br>");
   if (relais.description) {
     html += `<br><br>${echapper(relais.description)}`;
+  }
+  if (/^[0-9a-f]{64}$/i.test(relais.cle_publique || "")) {
+    html += `<br><a href="${URL_ANALYZER_NODE}${relais.cle_publique}" target="_blank" rel="noopener">Voir sur l'analyzer ON8AR</a>`;
   }
   return html;
 }
