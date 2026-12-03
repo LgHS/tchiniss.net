@@ -1,0 +1,55 @@
+{
+  "genere_le": "2026-12-03T14:38:57+00:00",
+  "fenetre_jours": 7,
+  "source": "https://analyzer.on8ar.eu",
+  "liens": [
+    {
+      "a": "be-anb-kosinus",
+      "b": "be-lgg-tawes",
+      "a_entend_b": 0,
+      "b_entend_a": 108
+    },
+    {
+      "a": "be-hrs-ep",
+      "b": "be-lgg-ifapme",
+      "a_entend_b": 10,
+      "b_entend_a": 5
+    },
+    {
+      "a": "be-hrs-ep",
+      "b": "be-lgg-tawes",
+      "a_entend_b": 627,
+      "b_entend_a": 82
+    },
+    {
+      "a": "be-hrs-ep",
+      "b": "be-ser-on0lg",
+      "a_entend_b": 1950,
+      "b_entend_a": 789
+    },
+    {
+      "a": "be-jem-tilto",
+      "b": "be-ser-on0lg",
+      "a_entend_b": 0,
+      "b_entend_a": 1297
+    },
+    {
+      "a": "be-lgg-ifapme",
+      "b": "be-lgg-tawes",
+      "a_entend_b": 50,
+      "b_entend_a": 782
+    },
+    {
+      "a": "be-lgg-ifapme",
+      "b": "be-ser-on0lg",
+      "a_entend_b": 243,
+      "b_entend_a": 201
+    },
+    {
+      "a": "be-lgg-tawes",
+      "b": "be-ser-on0lg",
+      "a_entend_b": 320,
+      "b_entend_a": 2613
+    }
+  ]
+}

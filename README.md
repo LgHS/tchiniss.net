@@ -21,6 +21,7 @@ data/relais.json              Données des relais (voir ci-dessous)
 data/locode_be.json           Liste des communes belges (code LOCODE + nom)
 data/pays.json                Liste des pays (code ISO2 + nom) pour le nom de compagnon
 assets/                       Images, favicon, etc.
+scripts/liens.py              Génère data/liens.json depuis l'analyzer ON8AR (voir ci-dessous)
 .github/workflows/deploy.yml  Déploiement automatique FTP (voir ci-dessous)
 ```
 
@@ -62,7 +63,7 @@ La carte (`carte.html`) affiche les relais déclarés dans `data/relais.json`, u
 
 **Fortement recommandés** (techniquement optionnels, mais le relais devient inexploitable sans) : `id` (clé interne unique, jamais affichée), `nom` (titre de la popup).
 
-**Optionnels** (affichés dans la popup seulement si présents) : `type`, `statut`, `proprietaire`, `frequence_mhz`, `date_deploiement` (format `AAAA-MM-JJ`), `bridge_avec` (voir ci-dessous), `position.rayon_m` (défaut 700 m si absent), `altitude_m`, `hauteur_installation_m` (affiché en complément de `altitude_m`, ex: « Altitude : 112 m (+11 m hauteur installation) »), `antenne.*`, `hardware.*`, `description`.
+**Optionnels** (affichés dans la popup seulement si présents) : `type`, `statut`, `proprietaire`, `frequence_mhz`, `date_deploiement` (format `AAAA-MM-JJ`), `bridge_avec` (voir ci-dessous), `cle_publique` (clé publique MeshCore du module, sert à récupérer ses liaisons radio), `position.rayon_m` (défaut 700 m si absent), `altitude_m`, `hauteur_installation_m` (affiché en complément de `altitude_m`, ex: « Altitude : 112 m (+11 m hauteur installation) »), `antenne.*`, `hardware.*`, `description`.
 
 **Bridge** (`bridge_avec`) : identifiant (`id`) d'un autre relais avec lequel celui-ci forme un pont fonctionnel (ex: un même appareil relayant entre 868 et 433 MHz). À renseigner sur les deux entrées, chacune pointant vers l'`id` de l'autre. **Attention** : le fait que deux relais partagent la même position ne signifie pas qu'ils sont bridgés, ce sont deux informations indépendantes. Affichage :
 - Positions différentes : une ligne mauve en pointillés relie les deux cercles sur la carte, avec « 🌉 NomA ↔ NomB » en infobulle au survol.
@@ -110,6 +111,14 @@ La carte (`carte.html`) affiche les relais déclarés dans `data/relais.json`, u
 2. Sinon, si le statut du relais principal du site est `test`, `déploiement`, `maintenance`, `projet` ou `hors-service` → couleur dédiée à ce statut (`test` ambre, `déploiement` orange, `maintenance` rouge, `projet` cyan, `hors-service` gris).
 3. Sinon (statut `actif`, ou non renseigné) → couleur de la fréquence (`868` MHz vert, `433` MHz bleu, autre fréquence gris neutre par défaut).
 
+## Liaisons radio entre nos modules
+
+`scripts/liens.py` interroge l'API publique de l'analyzer ON8AR (https://analyzer.on8ar.eu) pour chaque module de `data/relais.json` qui a une `cle_publique`, et garde uniquement les liaisons entre nos propres modules, observées sur les 7 derniers jours. Le résultat est écrit dans `data/liens.json`, qui est versionné : les liaisons ne changent que quand on relance le script à la main (`python3 scripts/liens.py`) puis qu'on committe le fichier.
+
+Sur la carte : trait rose plein pour une liaison entendue dans les deux sens, pointillé pour un seul sens, épaisseur selon le nombre de paquets. Au survol, le détail du nombre de paquets dans chaque sens. Un trait disparaît quand un de ses deux modules est masqué par les filtres.
+
+L'API n'autorise pas les appels depuis le navigateur, d'où ce fichier généré à l'avance.
+
 ## Générateur de nom de module
 
 La page `nommage.html` propose deux formulaires au choix (case à cocher en haut de page), tous deux limités aux **31 octets** acceptés par MeshCore pour un nom annoncé (23 si la localisation est incluse dans l'annonce). Le formulaire calcule en direct le nombre d'octets restants et **bloque la saisie** une fois le budget atteint. Un bouton « Copier » copie le nom généré dans le presse-papiers.
@@ -120,7 +129,7 @@ La page `nommage.html` propose deux formulaires au choix (case à cocher en haut
 
 ## Déploiement
 
-`.github/workflows/deploy.yml` déploie automatiquement le site par FTPS vers l'hébergement o2switch à chaque push sur `main` (ou manuellement via l'onglet Actions de GitHub, "Run workflow"). Aucun build n'est nécessaire, le workflow fait juste un checkout puis copie les fichiers.
+`.github/workflows/deploy.yml` déploie automatiquement le site par FTPS vers l'hébergement o2switch à chaque push sur `main` (ou manuellement via l'onglet Actions de GitHub, "Run workflow"). Aucun build n'est nécessaire, le workflow fait juste un checkout puis copie les fichiers (sauf `scripts/`, `.github/` et le README).
 
 À configurer une seule fois dans les secrets du dépôt GitHub (Settings → Secrets and variables → Actions) : `FTP_SERVER`, `FTP_USER`, `FTP_PASS`.
 

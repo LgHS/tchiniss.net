@@ -16,6 +16,7 @@ const FREQUENCE_COULEURS = {
 const COULEUR_FREQUENCE_DEFAUT = "#9ca3af";
 
 const COULEUR_SITE_MULTIPLE = "#a855f7";
+const COULEUR_LIEN = "#db2777";
 const RAYON_PAR_DEFAUT_M = 700;
 const RAYON_MIN_PIXELS = 6;
 
@@ -132,7 +133,8 @@ function afficherErreur(message) {
 const ORDRE_STATUTS = ["projet", "déploiement", "actif", "test", "maintenance", "hors-service"];
 
 let carteLeaflet = null;
-let entrees = []; // { membres: [relais...], cercle }
+let entrees = []; // { membres: [relais...], cercle, couche, rayonBase }
+let traitsLiens = []; // { a: id, b: id, trait }
 
 function creerCaseFiltre(groupe, valeur, libelle, couleur) {
   const label = document.createElement("label");
@@ -187,19 +189,30 @@ function appliquerFiltres() {
     [...document.querySelectorAll('input[data-groupe="frequence"]:checked')].map((i) => i.dataset.valeur)
   );
 
-  entrees.forEach(({ membres, cercle }) => {
-    const visible = membres.some((relais) => {
+  const idsVisibles = new Set();
+
+  entrees.forEach(({ membres, couche }) => {
+    const visibles = membres.filter((relais) => {
       const statutOk = !relais.statut || statutsActifs.has(relais.statut);
       const frequenceOk = relais.frequence_mhz == null || frequencesActives.has(String(relais.frequence_mhz));
       return statutOk && frequenceOk;
     });
-
-    if (visible && !carteLeaflet.hasLayer(cercle)) {
-      cercle.addTo(carteLeaflet);
-    } else if (!visible && carteLeaflet.hasLayer(cercle)) {
-      carteLeaflet.removeLayer(cercle);
-    }
+    visibles.forEach((relais) => idsVisibles.add(relais.id));
+    basculerCouche(couche, visibles.length > 0);
   });
+
+  traitsLiens.forEach(({ a, b, trait }) => {
+    basculerCouche(trait, idsVisibles.has(a) && idsVisibles.has(b));
+  });
+}
+
+function basculerCouche(couche, visible) {
+  if (visible && !carteLeaflet.hasLayer(couche)) {
+    couche.addTo(carteLeaflet);
+    if (couche.bringToBack && traitsLiens.some((l) => l.trait === couche)) couche.bringToBack();
+  } else if (!visible && carteLeaflet.hasLayer(couche)) {
+    carteLeaflet.removeLayer(couche);
+  }
 }
 
 function cleSite(relais) {
@@ -225,6 +238,12 @@ function construireIndexParId(listeRelais) {
     if (relais.id) index.set(relais.id, relais);
   });
   return index;
+}
+
+const STATUTS_PAR_GRAVITE = ["hors-service", "maintenance", "test", "déploiement", "projet"];
+
+function statutPrioritaire(membres) {
+  return STATUTS_PAR_GRAVITE.find((s) => membres.some((r) => r.statut === s)) || null;
 }
 
 function groupeEstPonte(membres, relaisParId) {
@@ -263,6 +282,62 @@ function dessinerLiaisonsBridge(listeRelais, relaisParId) {
   });
 }
 
+function contenuLien(relaisA, relaisB, lien, fenetreJours) {
+  return [
+    `<strong>${echapper(relaisA.nom)}</strong> &harr; <strong>${echapper(relaisB.nom)}</strong>`,
+    `${echapper(relaisA.nom)} entend ${echapper(relaisB.nom)} : ${lien.a_entend_b} paquets`,
+    `${echapper(relaisB.nom)} entend ${echapper(relaisA.nom)} : ${lien.b_entend_a} paquets`,
+    `Sur les ${fenetreJours} derniers jours`,
+  ].join("<br>");
+}
+
+function dessinerLiens(donnees, relaisParId) {
+  traitsLiens = [];
+
+  donnees.liens.forEach((lien) => {
+    const relaisA = relaisParId.get(lien.a);
+    const relaisB = relaisParId.get(lien.b);
+    if (!relaisA || !relaisB || cleSite(relaisA) === cleSite(relaisB)) return;
+
+    const dansLesDeuxSens = lien.a_entend_b > 0 && lien.b_entend_a > 0;
+    const total = lien.a_entend_b + lien.b_entend_a;
+
+    const trait = L.polyline(
+      [
+        [relaisA.position.lat, relaisA.position.lon],
+        [relaisB.position.lat, relaisB.position.lon],
+      ],
+      {
+        color: COULEUR_LIEN,
+        weight: 1 + Math.min(1, Math.log10(total + 1) / 3),
+        opacity: 0.8,
+        dashArray: dansLesDeuxSens ? null : "3 5",
+      }
+    )
+      .addTo(carteLeaflet)
+      .bindTooltip(contenuLien(relaisA, relaisB, lien, donnees.fenetre_jours), { sticky: true })
+      .bringToBack();
+
+    traitsLiens.push({ a: lien.a, b: lien.b, trait });
+  });
+
+  const info = document.getElementById("liens-info");
+  if (info && donnees.genere_le) {
+    const date = new Date(donnees.genere_le);
+    info.textContent = `Liens observés sur ${donnees.fenetre_jours} jours, mis à jour le ${date.toLocaleString("fr-BE")}`;
+  }
+  appliquerFiltres();
+}
+
+function chargerLiens(relaisParId) {
+  fetch("data/liens.json")
+    .then((reponse) => (reponse.ok ? reponse.json() : null))
+    .then((donnees) => {
+      if (donnees && Array.isArray(donnees.liens)) dessinerLiens(donnees, relaisParId);
+    })
+    .catch(() => {});
+}
+
 function metresParPixel(latitude, zoom) {
   return (156543.03392 * Math.cos((latitude * Math.PI) / 180)) / Math.pow(2, zoom);
 }
@@ -295,19 +370,31 @@ function initCarte(listeRelais) {
     const rayon = Math.max(...membres.map((r) => r.position.rayon_m || RAYON_PAR_DEFAUT_M));
     const ponte = groupeEstPonte(membres, relaisParId);
     const couleur = ponte ? COULEUR_SITE_MULTIPLE : couleurRelais(membres[0]);
+    const statutBridge = ponte ? statutPrioritaire(membres) : null;
+    const couleurStatutBridge = statutBridge ? STATUT_COULEURS[statutBridge] : null;
 
     const cercle = L.circle([lat, lon], {
       radius: rayon,
-      color: "#ffffff",
-      weight: membres.length > 1 ? 2.5 : 1.5,
+      color: couleurStatutBridge || "#ffffff",
+      weight: couleurStatutBridge ? 4 : membres.length > 1 ? 2.5 : 1.5,
       opacity: 0.9,
       fillColor: couleur,
       fillOpacity: 0.55,
-    })
+    });
+
+    const centre = L.circleMarker([lat, lon], {
+      radius: 4,
+      color: "#ffffff",
+      weight: 1.5,
+      fillColor: couleurStatutBridge || couleur,
+      fillOpacity: 1,
+    });
+
+    const couche = L.featureGroup([cercle, centre])
       .addTo(carteLeaflet)
       .bindPopup(contenuPopupSite(membres, relaisParId), { maxWidth: 420, minWidth: 280 });
 
-    entrees.push({ membres, cercle, rayonBase: rayon });
+    entrees.push({ membres, cercle, couche, rayonBase: rayon });
     points.push([lat, lon]);
   });
 
@@ -322,6 +409,7 @@ function initCarte(listeRelais) {
   ajusterRayonsVisibles();
 
   construireFiltres(listeRelais);
+  chargerLiens(relaisParId);
 }
 
 fetch("data/relais.json")

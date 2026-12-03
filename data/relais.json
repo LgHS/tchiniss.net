@@ -1,49 +1,154 @@
 [
   {
-    "id": "be-jem",
-    "nom": "BE-JEM-Tchiniss.net",
+    "id": "be-lgg-lghs-b8",
+    "nom": "BE-LGG-LgHs-B8.tchs.be",
+    "type": "Répéteur",
+    "statut": "maintenance",
+    "proprietaire": "Liège Hackerspace",
+    "frequence_mhz": 868,
+    "bridge_avec": "be-lgg-lghs-b4",
+    "altitude_m": 66,
+    "hauteur_installation_m": 11,
+    "position": {
+      "lat": 50.643,
+      "lon": 5.585,
+      "rayon_m": 700
+    },
+    "hardware": {
+      "modele": "LilyGo",
+      "alimentation": "secteur"
+    }
+  },
+  {
+    "id": "be-lgg-lghs-b4",
+    "nom": "BE-LGG-LgHs-B4.tchs.be",
+    "type": "Répéteur",
+    "statut": "maintenance",
+    "proprietaire": "Liège Hackerspace",
+    "frequence_mhz": 433,
+    "cle_publique": "99c8ecbee477825507f1ed273d9538f8205e05fcf5dd8ee88276176c6d11bef1",
+    "bridge_avec": "be-lgg-lghs-b8",
+    "altitude_m": 66,
+    "hauteur_installation_m": 11,
+    "position": {
+      "lat": 50.643,
+      "lon": 5.585,
+      "rayon_m": 700
+    },
+    "hardware": {
+      "modele": "LilyGo",
+      "alimentation": "secteur"
+    }
+  },
+  {
+    "id": "be-ser-obso-b8",
+    "nom": "BE-SER-Obso-B8.tchs.be",
+    "type": "Répéteur",
+    "statut": "actif",
+    "proprietaire": "Obso (ON1CV)",
+    "frequence_mhz": 868,
+    "bridge_avec": "be-ser-obso-b4",
+    "altitude_m": 89,
+    "hauteur_installation_m": 10,
+    "position": {
+      "lat": 50.6,
+      "lon": 5.52,
+      "rayon_m": 700
+    },
+    "hardware": {
+      "modele": "LilyGo LoRa32 V2.1_1.6",
+      "alimentation": "secteur"
+    }
+  },
+  {
+    "id": "be-ser-obso-b4",
+    "nom": "BE-SER-Obso-B4.tchs.be",
+    "type": "Répéteur",
+    "statut": "actif",
+    "proprietaire": "Obso (ON1CV)",
+    "frequence_mhz": 433,
+    "bridge_avec": "be-ser-obso-b8",
+    "altitude_m": 89,
+    "hauteur_installation_m": 10,
+    "position": {
+      "lat": 50.6,
+      "lon": 5.52,
+      "rayon_m": 700
+    },
+    "hardware": {
+      "modele": "LilyGo LoRa32 V2.1_1.6",
+      "alimentation": "secteur"
+    }
+  },
+  {
+    "id": "be-jem-tilto",
+    "nom": "BE-JEM-Tilto.tchs.be",
     "type": "Répéteur",
     "statut": "actif",
     "proprietaire": "Tilto",
     "frequence_mhz": 868,
+    "cle_publique": "e40929ac3395ae895cc0187290e209bfc5d0b2fa92224d72d145c6cbe7fc3345",
+    "altitude_m": 65,
+    "hauteur_installation_m": 8,
     "position": {
-      "lat": 50.61660713324906,
-      "lon": 5.504030318155139,
-      "rayon_m": 700
-    }
-  },
-  {
-    "id": "be-lgg-tawes",
-    "nom": "BE-LGG-TAWES-tchs.be",
-    "type": "Répéteur",
-    "statut": "actif",
-    "proprietaire": "Liège Hackerspace",
-    "frequence_mhz": 868,
-    "date_deploiement": "2026-10-07",
-    "altitude_m": 112,
-    "hauteur_installation_m": 11,
-    "position": {
-      "lat": 50.65786860913479,
-      "lon": 5.591619015876962,
+      "lat": 50.617,
+      "lon": 5.504,
       "rayon_m": 700
     },
     "hardware": {
-      "modele": "RAK4631",
+      "alimentation": "solaire"
+    }
+  },
+  {
+    "id": "be-jem-tilto-r4",
+    "nom": "BE-JEM-TILTO-R4.tchs.be",
+    "type": "Répéteur",
+    "statut": "actif",
+    "proprietaire": "Tilto",
+    "frequence_mhz": 433,
+    "altitude_m": 65,
+    "hauteur_installation_m": 8,
+    "position": {
+      "lat": 50.617,
+      "lon": 5.504,
+      "rayon_m": 700
+    },
+    "hardware": {
+      "alimentation": "secteur"
+    }
+  },
+  {
+    "id": "be-lgg-coromeuse",
+    "nom": "BE-LGG-Coromeuse.tchs.be",
+    "type": "Répéteur",
+    "statut": "projet",
+    "proprietaire": "Liège Hackerspace",
+    "frequence_mhz": 868,
+    "altitude_m": 65,
+    "hauteur_installation_m": 46,
+    "position": {
+      "lat": 50.657,
+      "lon": 5.614,
+      "rayon_m": 700
+    },
+    "hardware": {
+      "modele": "Seeed P1",
       "alimentation": "solaire"
     }
   },
   {
     "id": "be-hrs-ep",
-    "nom": "BE-HRS-EP-Tchiniss.net",
+    "nom": "BE-HRS-EP.tchs.be",
     "type": "Répéteur",
     "statut": "actif",
     "proprietaire": "Tilto",
     "frequence_mhz": 868,
+    "cle_publique": "f2c95fb10b14ab2f6b89271886fe3995206dcc1bd338cc6805f5619856688bfa",
     "altitude_m": 66,
-    "hauteur_installation_m": "?",
+    "hauteur_installation_m": 30,
     "position": {
-      "lat": 50.671327733257726,
-      "lon": 5.642608305211841,
+      "lat": 50.671,
+      "lon": 5.643,
       "rayon_m": 700
     },
     "hardware": {
@@ -53,54 +158,38 @@
     }
   },
   {
-    "id": "be-lgg-lghs",
-    "nom": "BE-LGG-LGHS-Tchiniss.net",
+    "id": "be-lix-iooner",
+    "nom": "BE-LIX-IOONER.tchs.be",
     "type": "Répéteur",
     "statut": "actif",
-    "proprietaire": "Liège Hackerspace",
+    "proprietaire": "iooner",
     "frequence_mhz": 868,
-    "bridge_avec": "be-lgg-lghs-433",
-    "altitude_m": 66,
-    "hauteur_installation_m": 11,
+    "cle_publique": "c67b09b3ea00221fcf07cb856417256f4d5cd6813dd750964b2870b8762233eb",
+    "altitude_m": 54,
+    "hauteur_installation_m": 13,
     "position": {
-      "lat": 50.64275399403273,
-      "lon": 5.585161603220797,
-      "rayon_m": 700
-    },
-    "antenne": {
-      "type": "Custom"
-    },
-    "hardware": {
-      "modele": "Heltec V3",
-      "alimentation": "secteur"
-    }
-  },
-  {
-    "id": "be-lgg-tchinissnet-ser1",
-    "nom": "BE-LGG-TCHINISSNET-SER1",
-    "type": "Répéteur",
-    "statut": "actif",
-    "proprietaire": "Obso (ON1CV)",
-    "frequence_mhz": 868,
-    "position": {
-      "lat": 50.6001288,
-      "lon": 5.5196418,
+      "lat": 50.754,
+      "lon": 5.68,
       "rayon_m": 700
     },
     "hardware": {
-      "modele": "LilyGo LoRa32 V2.1_1.6"
+      "modele": "Seeed P1",
+      "alimentation": "solaire"
     }
   },
   {
-    "id": "be-lgg-on5vl-lghs-ser1",
-    "nom": "BE-LGG-ON5VL-LGHS-SER1",
+    "id": "be-ser-on0lg",
+    "nom": "BE-SER-ON0LG.tchs.be",
     "type": "Répéteur",
     "statut": "actif",
     "proprietaire": "Tchiniss.net",
     "frequence_mhz": 868,
+    "cle_publique": "addb57d55f80a0044771c46d3b95cad0e31cc05b809d97ae0a3266c7673fb5c5",
+    "altitude_m": 232,
+    "hauteur_installation_m": 78,
     "position": {
-      "lat": 50.57721743227467,
-      "lon": 5.507622653977849,
+      "lat": 50.577,
+      "lon": 5.508,
       "rayon_m": 700
     },
     "hardware": {
@@ -109,43 +198,62 @@
     }
   },
   {
-    "id": "be-lgg-lghs-433",
-    "nom": "BE-LGG-LGHS-tchs.be-433",
+    "id": "be-lgg-ifapme",
+    "nom": "BE-LGG-IFAPME.tchs.be",
     "type": "Répéteur",
-    "statut": "maintenance",
-    "frequence_mhz": 433,
-    "bridge_avec": "be-lgg-lghs",
-    "altitude_m": 66,
-    "hauteur_installation_m": 11,
+    "statut": "actif",
+    "proprietaire": "Liège Hackerspace",
+    "frequence_mhz": 868,
+    "cle_publique": "a75cab28c994aa43c60d9ca8f6151d22ce6de70c472919e36fe07c554252d723",
+    "altitude_m": 128,
+    "hauteur_installation_m": 10,
     "position": {
-      "lat": 50.64275399403273,
-      "lon": 5.585161603220797,
+      "lat": 50.635,
+      "lon": 5.553,
       "rayon_m": 700
     },
-    "antenne": {
-      "type": "Custom"
-    },
     "hardware": {
-      "modele": "TTGO LoRa32 V3",
-      "alimentation": "secteur"
+      "modele": "Seeed P1",
+      "alimentation": "solaire"
     }
   },
   {
-    "id": "be-lix-433",
-    "nom": "BE-LIX-tchs.be-433",
+    "id": "be-lgg-tawes",
+    "nom": "BE-LGG-TAWES.tchs.be",
     "type": "Répéteur",
-    "statut": "maintenance",
-    "frequence_mhz": 433,
+    "statut": "actif",
+    "proprietaire": "Tchiniss.net",
+    "frequence_mhz": 868,
+    "cle_publique": "9fa8e077f498f1b02f4074e929b6add46726877cd55da7efc0376eb78e49361e",
+    "date_deploiement": "2026-10-07",
+    "altitude_m": 112,
+    "hauteur_installation_m": 11,
     "position": {
-      "lat": 50.75342506512746,
-      "lon": 5.6804035896160245,
+      "lat": 50.658,
+      "lon": 5.592,
       "rayon_m": 700
     },
-    "antenne": {
-      "type": "Custom"
+    "hardware": {
+      "modele": "RAK4631",
+      "alimentation": "solaire"
+    }
+  },
+  {
+    "id": "be-anb-kosinus",
+    "nom": "BE-ANB-Kosinus.tchs.be",
+    "type": "Répéteur",
+    "statut": "actif",
+    "proprietaire": "Kosinus",
+    "frequence_mhz": 868,
+    "cle_publique": "19687a9f57ff6440112853be9194bb5a780c7b50a3314f9fc5e3a2c429a3f7f9",
+    "altitude_m": 65,
+    "hauteur_installation_m": 24,
+    "position": {
+      "lat": 50.613,
+      "lon": 5.586,
+      "rayon_m": 700
     },
     "hardware": {
-      "modele": "TTGO LoRa32 V3",
       "alimentation": "secteur"
     }
   },
@@ -154,8 +262,8 @@
     "nom": "Site en projet n°1",
     "statut": "projet",
     "position": {
-      "lat": 50.5319944,
-      "lon": 5.6420472,
+      "lat": 50.532,
+      "lon": 5.642,
       "rayon_m": 700
     }
   },
@@ -164,8 +272,8 @@
     "nom": "Site en projet n°2",
     "statut": "projet",
     "position": {
-      "lat": 50.5026667,
-      "lon": 5.8842,
+      "lat": 50.503,
+      "lon": 5.884,
       "rayon_m": 700
     }
   },
@@ -174,8 +282,8 @@
     "nom": "Site en projet n°3",
     "statut": "projet",
     "position": {
-      "lat": 50.6243361,
-      "lon": 5.6997667,
+      "lat": 50.624,
+      "lon": 5.7,
       "rayon_m": 700
     }
   },
@@ -184,8 +292,8 @@
     "nom": "Site en projet n°4",
     "statut": "projet",
     "position": {
-      "lat": 50.6178111,
-      "lon": 5.5704194,
+      "lat": 50.618,
+      "lon": 5.57,
       "rayon_m": 700
     }
   },
@@ -194,8 +302,8 @@
     "nom": "Site en projet n°5",
     "statut": "projet",
     "position": {
-      "lat": 50.63454704266085,
-      "lon": 5.549704658537765,
+      "lat": 50.645,
+      "lon": 5.467,
       "rayon_m": 700
     }
   },
@@ -204,8 +312,58 @@
     "nom": "Site en projet n°6",
     "statut": "projet",
     "position": {
-      "lat": 50.678297981981785,
-      "lon": 5.465777811012171,
+      "lat": 50.755,
+      "lon": 5.536,
+      "rayon_m": 700
+    }
+  },
+  {
+    "id": "projet-7",
+    "nom": "Site en projet n°7",
+    "statut": "projet",
+    "position": {
+      "lat": 50.685,
+      "lon": 5.523,
+      "rayon_m": 700
+    }
+  },
+  {
+    "id": "projet-8",
+    "nom": "Site en projet n°8",
+    "statut": "projet",
+    "position": {
+      "lat": 50.572,
+      "lon": 5.719,
+      "rayon_m": 700
+    }
+  },
+  {
+    "id": "projet-9",
+    "nom": "Site en projet n°9",
+    "statut": "projet",
+    "position": {
+      "lat": 50.668,
+      "lon": 5.618,
+      "rayon_m": 700
+    }
+  },
+  {
+    "id": "projet-10",
+    "nom": "Site en projet n°10",
+    "statut": "projet",
+    "position": {
+      "lat": 50.383,
+      "lon": 5.463,
+      "rayon_m": 700
+    }
+  },
+  {
+    "id": "projet-11",
+    "nom": "Site en projet n°11",
+    "statut": "projet",
+    "position": {
+      "lat": 50.616,
+      "lon": 5.572,
       "rayon_m": 700
     }
   }

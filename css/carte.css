@@ -124,3 +124,20 @@
   font-size: 1.3rem;
   color: #a855f7;
 }
+
+.legende-trait {
+  display: inline-block;
+  width: 1.6rem;
+  border-top: 2px solid #db2777;
+  flex-shrink: 0;
+}
+
+.legende-trait-pointille {
+  border-top-style: dashed;
+}
+
+.liens-info {
+  margin: 0.2rem 0 0;
+  font-size: 0.8rem;
+  opacity: 0.6;
+}
