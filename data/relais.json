@@ -263,6 +263,7 @@
     "id": "projet-1",
     "nom": "Site en projet n°1",
     "statut": "projet",
+    "frequence_mhz": 868,
     "position": {
       "lat": 50.532,
       "lon": 5.642,
@@ -273,6 +274,7 @@
     "id": "projet-2",
     "nom": "Site en projet n°2",
     "statut": "projet",
+    "frequence_mhz": 868,
     "position": {
       "lat": 50.503,
       "lon": 5.884,
@@ -283,6 +285,7 @@
     "id": "projet-3",
     "nom": "Site en projet n°3",
     "statut": "projet",
+    "frequence_mhz": 868,
     "position": {
       "lat": 50.624,
       "lon": 5.7,
@@ -293,6 +296,7 @@
     "id": "projet-4",
     "nom": "Site en projet n°4",
     "statut": "projet",
+    "frequence_mhz": 868,
     "position": {
       "lat": 50.618,
       "lon": 5.57,
@@ -303,6 +307,7 @@
     "id": "projet-5",
     "nom": "Site en projet n°5",
     "statut": "projet",
+    "frequence_mhz": 868,
     "position": {
       "lat": 50.645,
       "lon": 5.467,
@@ -313,6 +318,7 @@
     "id": "projet-6",
     "nom": "Site en projet n°6",
     "statut": "projet",
+    "frequence_mhz": 868,
     "position": {
       "lat": 50.755,
       "lon": 5.536,
@@ -323,6 +329,7 @@
     "id": "projet-7",
     "nom": "Site en projet n°7",
     "statut": "projet",
+    "frequence_mhz": 868,
     "position": {
       "lat": 50.685,
       "lon": 5.523,
@@ -333,6 +340,7 @@
     "id": "projet-8",
     "nom": "Site en projet n°8",
     "statut": "projet",
+    "frequence_mhz": 868,
     "position": {
       "lat": 50.572,
       "lon": 5.719,
@@ -343,6 +351,7 @@
     "id": "projet-9",
     "nom": "Site en projet n°9",
     "statut": "projet",
+    "frequence_mhz": 868,
     "position": {
       "lat": 50.668,
       "lon": 5.618,
@@ -353,6 +362,7 @@
     "id": "projet-10",
     "nom": "Site en projet n°10",
     "statut": "projet",
+    "frequence_mhz": 868,
     "position": {
       "lat": 50.383,
       "lon": 5.463,
@@ -363,6 +373,7 @@
     "id": "projet-11",
     "nom": "Site en projet n°11",
     "statut": "projet",
+    "frequence_mhz": 868,
     "position": {
       "lat": 50.616,
       "lon": 5.572,

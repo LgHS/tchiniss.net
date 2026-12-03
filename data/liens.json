@@ -1,5 +1,5 @@
 {
-  "genere_le": "2026-12-03T14:38:57+00:00",
+  "genere_le": "2026-12-03T15:22:11+00:00",
   "fenetre_jours": 7,
   "source": "https://analyzer.on8ar.eu",
   "liens": [
@@ -24,7 +24,7 @@
     {
       "a": "be-hrs-ep",
       "b": "be-ser-on0lg",
-      "a_entend_b": 1950,
+      "a_entend_b": 1958,
       "b_entend_a": 789
     },
     {
@@ -36,20 +36,853 @@
     {
       "a": "be-lgg-ifapme",
       "b": "be-lgg-tawes",
-      "a_entend_b": 50,
+      "a_entend_b": 51,
       "b_entend_a": 782
     },
     {
       "a": "be-lgg-ifapme",
       "b": "be-ser-on0lg",
-      "a_entend_b": 243,
+      "a_entend_b": 250,
       "b_entend_a": 201
     },
     {
       "a": "be-lgg-tawes",
       "b": "be-ser-on0lg",
-      "a_entend_b": 320,
-      "b_entend_a": 2613
+      "a_entend_b": 324,
+      "b_entend_a": 2601
+    }
+  ],
+  "voisins": [
+    {
+      "cle": "845452b9c8c96aa5ebb019681deb8dfd8488b569a7a6234c95a5a43bd3be5b01",
+      "nom": "BE-ANR-MIDDELHEIM",
+      "role": "repeater",
+      "lat": 51.182,
+      "lon": 4.42
+    },
+    {
+      "cle": "f8937fc67606a71d2b51ec5dfa03b13170de3624738fe33da79c1894ac25380f",
+      "nom": "BE-BCT-VREMDE",
+      "role": "repeater",
+      "lat": 51.181,
+      "lon": 4.515
+    },
+    {
+      "cle": "63f12d7b03d271972973fbcc48efbf57ccd2bbaa11572ebc35f8bb2ddec613d9",
+      "nom": "BE-BKO-BEKKEVOORT-DIS",
+      "role": "repeater",
+      "lat": 50.947,
+      "lon": 5.05
+    },
+    {
+      "cle": "a5abab8ecfaa3b56334c4932d1053dc98790f3c857e7cb297ff9b2e315370479",
+      "nom": "BE-BLZ-Ganshof🌞",
+      "role": "repeater",
+      "lat": 50.872,
+      "lon": 5.512
+    },
+    {
+      "cle": "efbf0eea5c11c2ee2e538ba2eb22892044ea93ed7a44be70f737f90a18d62857",
+      "nom": "BE-BLZ-WALTWILDER-EDG",
+      "role": "repeater",
+      "lat": 50.861,
+      "lon": 5.546
+    },
+    {
+      "cle": "3ebd5a214a1017489d669f270caf32642697b1a8ee7c2dae004802b45d4a5865",
+      "nom": "BE-BNY-Mortier🌞",
+      "role": "repeater",
+      "lat": 50.686,
+      "lon": 5.743
+    },
+    {
+      "cle": "2230208fd6271311d8e4d9391021007160a52dec56e7f5bbe27696f61f84178a",
+      "nom": "BE-DIE-KLOOSTERBERG-EBP",
+      "role": "repeater",
+      "lat": 50.972,
+      "lon": 5.054
+    },
+    {
+      "cle": "3290e17b6ae5801d63c48f6cf9b6c583fba167a63d8d922c1a0b7ff3849ec946",
+      "nom": "BE-DIE-ON4DST-ESP-01",
+      "role": "repeater",
+      "lat": 50.981,
+      "lon": 5.049
+    },
+    {
+      "cle": "3c8d8ef8d3e25a3d12a0d96ce9a5dc23fcb94e6af96c85c3dcb9318235712b57",
+      "nom": "BE-DIE-ST-CVO-ESP",
+      "role": "repeater",
+      "lat": 50.99,
+      "lon": 5.046
+    },
+    {
+      "cle": "5d44f3e8d181156bd4f22335339a62cc044b76104fc6c3f03d60401e56743cbb",
+      "nom": "BE-EUP-Hertogenwald🌞",
+      "role": "repeater",
+      "lat": 50.616,
+      "lon": 6.032
+    },
+    {
+      "cle": "3fc8bd60df9de616ddc8446152abe92ea33ec9fb714abf68f7974d8d3ffdd5f2",
+      "nom": "BE-EUP-ON4LFE🌞",
+      "role": "repeater",
+      "lat": 50.64,
+      "lon": 6.037
+    },
+    {
+      "cle": "05d1b8f8711d012f13cca9e4e8576e9c71467741db52967da2890120e042421b",
+      "nom": "BE-GNE-BFGyagi-RRY22",
+      "role": "repeater",
+      "lat": 51.053,
+      "lon": 3.726
+    },
+    {
+      "cle": "f947f082366511274779e2d11d17a1a4f1bf9323d92c401a935f20f4068685ee",
+      "nom": "BE-GNK- HHAHF-ESP",
+      "role": "repeater",
+      "lat": 50.966,
+      "lon": 5.468
+    },
+    {
+      "cle": "f8b75223c654076698ce8f36cba672ef90f88edd6691ca96c95a18b145a95286",
+      "nom": "BE-GVI-Fayenbois-ESP-01",
+      "role": "repeater",
+      "lat": 50.629,
+      "lon": 5.635
+    },
+    {
+      "cle": "84f3e5cdbc44e7b99dbf9222c61eba3c5d123e0fc519ff15c20b8f3693272565",
+      "nom": "BE-GVI-Robermont",
+      "role": "repeater",
+      "lat": 50.627,
+      "lon": 5.613
+    },
+    {
+      "cle": "cb80b5fec8497f811ed241874e07db87f7094c7c4ce6e2b197c8851037390274",
+      "nom": "BE-HKA-JessaZH.URS",
+      "role": "repeater",
+      "lat": 50.939,
+      "lon": 5.162
+    },
+    {
+      "cle": "53c20f1afbc68a904c4fc71e8b6d29b77ba150c860562ee05d8b245a7bc371e6",
+      "nom": "BE-HKA-on8tt-EMP-02",
+      "role": "repeater",
+      "lat": 50.923,
+      "lon": 5.221
+    },
+    {
+      "cle": "046b31307dc391a12a7e93979c863788a239cbd78bc398ca688f7e53745ff4bc",
+      "nom": "BE-HLA-RRY248-LOKSBERGE",
+      "role": "repeater",
+      "lat": 50.943,
+      "lon": 5.072
+    },
+    {
+      "cle": "e470a7fd67fae70698b24d67ac135e5d5e5020531adab635520d2f78cd49e17c",
+      "nom": "BE-HSS-HVZZWL-DIS",
+      "role": "repeater",
+      "lat": 50.944,
+      "lon": 5.33
+    },
+    {
+      "cle": "e3d3f4d7edd02aced3442b4ca77acb0824d9fcf1dc53cc42dca1ee0abe1cc0b1",
+      "nom": "BE-HSS-JessaZH.VIR",
+      "role": "repeater",
+      "lat": 50.926,
+      "lon": 5.342
+    },
+    {
+      "cle": "2c2af6cb0db5e2a914f39d2d45f391791fa566ec4248b92781bb14ec9470ae95",
+      "nom": "BE-KRO-RP01 | Kinrooi",
+      "role": "repeater",
+      "lat": 51.148,
+      "lon": 5.741
+    },
+    {
+      "cle": "cafe314d00e211f58af95ff3814421604c132cc919cc214abed96f2a415ecb79",
+      "nom": "BE-KRO-RP02 | MOLENBEER",
+      "role": "repeater",
+      "lat": 51.174,
+      "lon": 5.739
+    },
+    {
+      "cle": "9190e48df9d30462d92867099437bbb2d9ec5aa9644f0e08040c136a9a00de82",
+      "nom": "BE-LIE-MUS-01",
+      "role": "repeater",
+      "lat": 51.132,
+      "lon": 4.568
+    },
+    {
+      "cle": "2ae7afa9feea42e374318e8bdbed95949443b20545a04f92f4103632bb8e4523",
+      "nom": "BE-LUM-Lummen C-ESP",
+      "role": "repeater",
+      "lat": 50.987,
+      "lon": 5.191
+    },
+    {
+      "cle": "4a4abee214d0538a87697413ee428e18e0009af38e8fbbad381ee44ea8ff480b",
+      "nom": "BE-MGU-RP01 | OT4A",
+      "role": "repeater",
+      "lat": 51.136,
+      "lon": 5.527
+    },
+    {
+      "cle": "7a7a37d4819fb27440ed1439ca7d281fdecceb83b27e61a69745feb004d726a4",
+      "nom": "BE-MGU-RP03 | ON7YT",
+      "role": "repeater",
+      "lat": 51.073,
+      "lon": 5.58
+    },
+    {
+      "cle": "caca15dba92c54dd2e88962d8c78a43deafbd5946e07810c9fe15f998cdef52e",
+      "nom": "BE-PEE-LIN-RPT01☀️",
+      "role": "repeater",
+      "lat": 51.103,
+      "lon": 5.457
+    },
+    {
+      "cle": "34d610b117edaa8e73d828d48172718c2389f80a1a5d47e52bfc632df792eca7",
+      "nom": "BE-RIN-DOOMSDAY-ESP-01",
+      "role": "repeater",
+      "lat": 51.072,
+      "lon": 5.241
+    },
+    {
+      "cle": "060679ad7f4907e0d2f91175b755bf9f501a2df89da74944aed934fdbcc425dc",
+      "nom": "BE-RIN-SILO-ESP-01",
+      "role": "repeater",
+      "lat": 51.071,
+      "lon": 5.231
+    },
+    {
+      "cle": "5608e9695a7030abcb6f0e7fd6c97a6198e77eb5f2e8092a3bd93ae6ada7960d",
+      "nom": "BE-RLA-ZOOT-01🌞",
+      "role": "repeater",
+      "lat": 50.978,
+      "lon": 4.912
+    },
+    {
+      "cle": "a6c9c96308d6d3c817373c8565a7715df3bcc06ae6b75b6da787b99ffb81c32e",
+      "nom": "BE-SPU-Scherpenh-DIS",
+      "role": "repeater",
+      "lat": 50.982,
+      "lon": 4.973
+    },
+    {
+      "cle": "a70db46e24e1dc62f2a215e2347503d26101abda3a2715e10839ac180e18177f",
+      "nom": "BE-TON-ECOSTULPJE-EDG-0",
+      "role": "repeater",
+      "lat": 50.783,
+      "lon": 5.501
+    },
+    {
+      "cle": "6202cd2d154cf68d2ca9536362a398ecb186af8156555980f80f38432a29c56e",
+      "nom": "BE-TON-LimaBravo-ESP-01",
+      "role": "repeater",
+      "lat": 50.752,
+      "lon": 5.5
+    },
+    {
+      "cle": "4b0533e9279dcd9f76d5f984f25d7cfd61132c7f6c20a737d23564caac21c19c",
+      "nom": "BE-VOE-VOEREN-ESP",
+      "role": "repeater",
+      "lat": 50.741,
+      "lon": 5.796
+    },
+    {
+      "cle": "55687c009618b31e4666ecdd76b565acfddf9fed9f5bcad786b61c9de118d4c5",
+      "nom": "BE-WIL-3EIK-01",
+      "role": "repeater",
+      "lat": 51.16,
+      "lon": 4.406
+    },
+    {
+      "cle": "987c4c775be9d468f4d6847a2e7f56f074c4290a25663dc7e0406ef47b83cb41",
+      "nom": "BE-WLG-BYE-R4",
+      "role": "repeater",
+      "lat": 50.624,
+      "lon": 5.651
+    },
+    {
+      "cle": "40abe375c2bf16c71300092217c9516d46d1031cddd9697e91041dae47fa402a",
+      "nom": "BE-WLG-Fayenbois Room",
+      "role": "room",
+      "lat": 50.629,
+      "lon": 5.636
+    },
+    {
+      "cle": "7719a39a26771d4163d1a17b8e2b0269b63dbe15157d7a3050bea6cb7da1bc0f",
+      "nom": "BE-WUU_ANTW_DNOK-RRY121",
+      "role": "repeater",
+      "lat": 51.389,
+      "lon": 4.585
+    },
+    {
+      "cle": "14036f132198eac335491d28224d168e51e0b2d2f5fd92e0e89382d28ab791eb",
+      "nom": "BE-ZOD-MOSKEE-DIS",
+      "role": "repeater",
+      "lat": 51.043,
+      "lon": 5.307
+    },
+    {
+      "cle": "fc49bcd7ec774a6a579d012b13aec425f2762467aa88db50f24b2136086eece0",
+      "nom": "DE-NW-AC-52152 LamKp",
+      "role": "repeater",
+      "lat": 50.64,
+      "lon": 6.265
+    },
+    {
+      "cle": "0e1ef85a1258d1a8c1c23f1565b71b662039a87d23df073b4542ba10ab561316",
+      "nom": "DE-NW-AC-52159 Roe2",
+      "role": "repeater",
+      "lat": 50.643,
+      "lon": 6.215
+    },
+    {
+      "cle": "8e5cfe0e607df04dd3d9211666f7bcf733b7ae57e14100db978e443b1ce45f49",
+      "nom": "DE-NW-AC-52159 Rott1",
+      "role": "repeater",
+      "lat": 50.681,
+      "lon": 6.206
+    },
+    {
+      "cle": "d6ab09c26d98870dc80492fa6f21ef3911bb27c3801b76f1f2eecc3a40c08030",
+      "nom": "DE-NW-AC-52159-Rott3",
+      "role": "repeater",
+      "lat": 50.683,
+      "lon": 6.206
+    },
+    {
+      "cle": "fbd448e3e5ddd04c2a8d219fa24fc3c583b202c9c4074772e065a17d04fbc9cf",
+      "nom": "GRONSVELD-RPT01",
+      "role": "repeater",
+      "lat": 50.809,
+      "lon": 5.73
+    },
+    {
+      "cle": "b5bfd235dd8a5d36ef7b07dff7ad34e8d779a07db320ca76e4247f5c643e59e7",
+      "nom": "Heltec Repeater 8856",
+      "role": "repeater",
+      "lat": 50.633,
+      "lon": 5.648
+    },
+    {
+      "cle": "066b2d368959b87c2118fb4b6d1a2bede0a0a4bed14e77383d7fbdd676d21f14",
+      "nom": "NL-EIJ RP02",
+      "role": "repeater",
+      "lat": 50.777,
+      "lon": 5.702
+    },
+    {
+      "cle": "d9760de433099036d481a25b9236e7a159d32c710fba44830affb6f4920bd518",
+      "nom": "NL-Gronsveld-RPT02 🔋",
+      "role": "repeater",
+      "lat": 50.812,
+      "lon": 5.73
+    },
+    {
+      "cle": "8f435a056b7d16d30504c2abdd8c71d2073b6d130c0d11ccfab76e601bfdaabc",
+      "nom": "NL-LI-Eijsden RP409",
+      "role": "repeater",
+      "lat": 50.779,
+      "lon": 5.713
+    },
+    {
+      "cle": "d77d7a07b6fe41778ce93118070897309c0f2d31a434993521d0a3330e9ceed0",
+      "nom": "NL-MES-RP01 Meers. Omni",
+      "role": "repeater",
+      "lat": 50.967,
+      "lon": 5.746
+    },
+    {
+      "cle": "64114bc461962b74ed80505149c61cdcef12a87f14ef44c83d080bdcc7d4072a",
+      "nom": "NL-MRN-RP Meerssen",
+      "role": "repeater",
+      "lat": 50.89,
+      "lon": 5.754
+    },
+    {
+      "cle": "2f0942c859f1f704eda5ab8f021e9251e5a8662d78628c67e7f10aa5b5be7ef4",
+      "nom": "NL-MST-RP01 ",
+      "role": "repeater",
+      "lat": 50.844,
+      "lon": 5.652
+    },
+    {
+      "cle": "dcb7bc2f9022b270e9e1c4ae23adcf1316246316f18e9a068d7653569c2ab324",
+      "nom": "NL-ZAK-RP01-PerksMC",
+      "role": "repeater",
+      "lat": 50.925,
+      "lon": 5.781
+    },
+    {
+      "cle": "d32ebb025c342d9c7781a8306e86a3ff12ff1ea7b7416f069be15af7986171e6",
+      "nom": "SenseCap_Solar ON4CHJ",
+      "role": "repeater",
+      "lat": 50.763,
+      "lon": 4.894
+    },
+    {
+      "cle": "cd3469a8ed11a119a20f163e7c472bd6f96a41d812bc1d71ac2d95dd56de8f71",
+      "nom": "Sterrenwacht ArmandPien",
+      "role": "repeater",
+      "lat": 51.046,
+      "lon": 3.724
+    },
+    {
+      "cle": "027692fec3d04ca4d08ca505ba87de8ee16d7c360629f4a631e222c75adffed2",
+      "nom": "🇧🇪TMGEEL02",
+      "role": "repeater",
+      "lat": 51.161,
+      "lon": 4.962
+    }
+  ],
+  "liens_externes": [
+    {
+      "a": "be-hrs-ep",
+      "voisin": "2f0942c859f1f704eda5ab8f021e9251e5a8662d78628c67e7f10aa5b5be7ef4",
+      "a_entend_voisin": 5,
+      "voisin_entend_a": 0
+    },
+    {
+      "a": "be-hrs-ep",
+      "voisin": "3ebd5a214a1017489d669f270caf32642697b1a8ee7c2dae004802b45d4a5865",
+      "a_entend_voisin": 776,
+      "voisin_entend_a": 90
+    },
+    {
+      "a": "be-hrs-ep",
+      "voisin": "64114bc461962b74ed80505149c61cdcef12a87f14ef44c83d080bdcc7d4072a",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 3172
+    },
+    {
+      "a": "be-hrs-ep",
+      "voisin": "84f3e5cdbc44e7b99dbf9222c61eba3c5d123e0fc519ff15c20b8f3693272565",
+      "a_entend_voisin": 9,
+      "voisin_entend_a": 0
+    },
+    {
+      "a": "be-hrs-ep",
+      "voisin": "8f435a056b7d16d30504c2abdd8c71d2073b6d130c0d11ccfab76e601bfdaabc",
+      "a_entend_voisin": 3,
+      "voisin_entend_a": 38
+    },
+    {
+      "a": "be-hrs-ep",
+      "voisin": "987c4c775be9d468f4d6847a2e7f56f074c4290a25663dc7e0406ef47b83cb41",
+      "a_entend_voisin": 826,
+      "voisin_entend_a": 119
+    },
+    {
+      "a": "be-hrs-ep",
+      "voisin": "d9760de433099036d481a25b9236e7a159d32c710fba44830affb6f4920bd518",
+      "a_entend_voisin": 215,
+      "voisin_entend_a": 0
+    },
+    {
+      "a": "be-hrs-ep",
+      "voisin": "f8b75223c654076698ce8f36cba672ef90f88edd6691ca96c95a18b145a95286",
+      "a_entend_voisin": 196,
+      "voisin_entend_a": 511
+    },
+    {
+      "a": "be-lgg-ifapme",
+      "voisin": "3ebd5a214a1017489d669f270caf32642697b1a8ee7c2dae004802b45d4a5865",
+      "a_entend_voisin": 305,
+      "voisin_entend_a": 26
+    },
+    {
+      "a": "be-lgg-ifapme",
+      "voisin": "40abe375c2bf16c71300092217c9516d46d1031cddd9697e91041dae47fa402a",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 643
+    },
+    {
+      "a": "be-lgg-ifapme",
+      "voisin": "84f3e5cdbc44e7b99dbf9222c61eba3c5d123e0fc519ff15c20b8f3693272565",
+      "a_entend_voisin": 75,
+      "voisin_entend_a": 142
+    },
+    {
+      "a": "be-lgg-ifapme",
+      "voisin": "987c4c775be9d468f4d6847a2e7f56f074c4290a25663dc7e0406ef47b83cb41",
+      "a_entend_voisin": 167,
+      "voisin_entend_a": 23
+    },
+    {
+      "a": "be-lgg-ifapme",
+      "voisin": "b5bfd235dd8a5d36ef7b07dff7ad34e8d779a07db320ca76e4247f5c643e59e7",
+      "a_entend_voisin": 1,
+      "voisin_entend_a": 0
+    },
+    {
+      "a": "be-lgg-ifapme",
+      "voisin": "f8b75223c654076698ce8f36cba672ef90f88edd6691ca96c95a18b145a95286",
+      "a_entend_voisin": 34,
+      "voisin_entend_a": 55
+    },
+    {
+      "a": "be-lgg-tawes",
+      "voisin": "3ebd5a214a1017489d669f270caf32642697b1a8ee7c2dae004802b45d4a5865",
+      "a_entend_voisin": 214,
+      "voisin_entend_a": 140
+    },
+    {
+      "a": "be-lgg-tawes",
+      "voisin": "84f3e5cdbc44e7b99dbf9222c61eba3c5d123e0fc519ff15c20b8f3693272565",
+      "a_entend_voisin": 135,
+      "voisin_entend_a": 0
+    },
+    {
+      "a": "be-lgg-tawes",
+      "voisin": "987c4c775be9d468f4d6847a2e7f56f074c4290a25663dc7e0406ef47b83cb41",
+      "a_entend_voisin": 1501,
+      "voisin_entend_a": 413
+    },
+    {
+      "a": "be-lgg-tawes",
+      "voisin": "f8b75223c654076698ce8f36cba672ef90f88edd6691ca96c95a18b145a95286",
+      "a_entend_voisin": 111,
+      "voisin_entend_a": 548
+    },
+    {
+      "a": "be-lix-iooner",
+      "voisin": "066b2d368959b87c2118fb4b6d1a2bede0a0a4bed14e77383d7fbdd676d21f14",
+      "a_entend_voisin": 40,
+      "voisin_entend_a": 0
+    },
+    {
+      "a": "be-lix-iooner",
+      "voisin": "4b0533e9279dcd9f76d5f984f25d7cfd61132c7f6c20a737d23564caac21c19c",
+      "a_entend_voisin": 5,
+      "voisin_entend_a": 0
+    },
+    {
+      "a": "be-lix-iooner",
+      "voisin": "64114bc461962b74ed80505149c61cdcef12a87f14ef44c83d080bdcc7d4072a",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 29
+    },
+    {
+      "a": "be-lix-iooner",
+      "voisin": "8f435a056b7d16d30504c2abdd8c71d2073b6d130c0d11ccfab76e601bfdaabc",
+      "a_entend_voisin": 28,
+      "voisin_entend_a": 1
+    },
+    {
+      "a": "be-lix-iooner",
+      "voisin": "dcb7bc2f9022b270e9e1c4ae23adcf1316246316f18e9a068d7653569c2ab324",
+      "a_entend_voisin": 6,
+      "voisin_entend_a": 17
+    },
+    {
+      "a": "be-lix-iooner",
+      "voisin": "f8b75223c654076698ce8f36cba672ef90f88edd6691ca96c95a18b145a95286",
+      "a_entend_voisin": 3,
+      "voisin_entend_a": 0
+    },
+    {
+      "a": "be-lix-iooner",
+      "voisin": "fbd448e3e5ddd04c2a8d219fa24fc3c583b202c9c4074772e065a17d04fbc9cf",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 26
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "027692fec3d04ca4d08ca505ba87de8ee16d7c360629f4a631e222c75adffed2",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 30
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "046b31307dc391a12a7e93979c863788a239cbd78bc398ca688f7e53745ff4bc",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 13
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "05d1b8f8711d012f13cca9e4e8576e9c71467741db52967da2890120e042421b",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 67
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "060679ad7f4907e0d2f91175b755bf9f501a2df89da74944aed934fdbcc425dc",
+      "a_entend_voisin": 319,
+      "voisin_entend_a": 105
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "0e1ef85a1258d1a8c1c23f1565b71b662039a87d23df073b4542ba10ab561316",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 1
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "14036f132198eac335491d28224d168e51e0b2d2f5fd92e0e89382d28ab791eb",
+      "a_entend_voisin": 2416,
+      "voisin_entend_a": 1614
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "2230208fd6271311d8e4d9391021007160a52dec56e7f5bbe27696f61f84178a",
+      "a_entend_voisin": 1054,
+      "voisin_entend_a": 455
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "2ae7afa9feea42e374318e8bdbed95949443b20545a04f92f4103632bb8e4523",
+      "a_entend_voisin": 607,
+      "voisin_entend_a": 196
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "2c2af6cb0db5e2a914f39d2d45f391791fa566ec4248b92781bb14ec9470ae95",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 6
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "2f0942c859f1f704eda5ab8f021e9251e5a8662d78628c67e7f10aa5b5be7ef4",
+      "a_entend_voisin": 1681,
+      "voisin_entend_a": 3390
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "3290e17b6ae5801d63c48f6cf9b6c583fba167a63d8d922c1a0b7ff3849ec946",
+      "a_entend_voisin": 1891,
+      "voisin_entend_a": 1176
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "34d610b117edaa8e73d828d48172718c2389f80a1a5d47e52bfc632df792eca7",
+      "a_entend_voisin": 67,
+      "voisin_entend_a": 19
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "3c8d8ef8d3e25a3d12a0d96ce9a5dc23fcb94e6af96c85c3dcb9318235712b57",
+      "a_entend_voisin": 641,
+      "voisin_entend_a": 828
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "3ebd5a214a1017489d669f270caf32642697b1a8ee7c2dae004802b45d4a5865",
+      "a_entend_voisin": 1060,
+      "voisin_entend_a": 168
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "3fc8bd60df9de616ddc8446152abe92ea33ec9fb714abf68f7974d8d3ffdd5f2",
+      "a_entend_voisin": 71,
+      "voisin_entend_a": 50
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "4a4abee214d0538a87697413ee428e18e0009af38e8fbbad381ee44ea8ff480b",
+      "a_entend_voisin": 324,
+      "voisin_entend_a": 153
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "53c20f1afbc68a904c4fc71e8b6d29b77ba150c860562ee05d8b245a7bc371e6",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 14
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "55687c009618b31e4666ecdd76b565acfddf9fed9f5bcad786b61c9de118d4c5",
+      "a_entend_voisin": 190,
+      "voisin_entend_a": 249
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "5608e9695a7030abcb6f0e7fd6c97a6198e77eb5f2e8092a3bd93ae6ada7960d",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 56
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "5d44f3e8d181156bd4f22335339a62cc044b76104fc6c3f03d60401e56743cbb",
+      "a_entend_voisin": 133,
+      "voisin_entend_a": 51
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "6202cd2d154cf68d2ca9536362a398ecb186af8156555980f80f38432a29c56e",
+      "a_entend_voisin": 4492,
+      "voisin_entend_a": 1818
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "63f12d7b03d271972973fbcc48efbf57ccd2bbaa11572ebc35f8bb2ddec613d9",
+      "a_entend_voisin": 2142,
+      "voisin_entend_a": 1628
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "64114bc461962b74ed80505149c61cdcef12a87f14ef44c83d080bdcc7d4072a",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 68
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "7719a39a26771d4163d1a17b8e2b0269b63dbe15157d7a3050bea6cb7da1bc0f",
+      "a_entend_voisin": 2,
+      "voisin_entend_a": 4
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "7a7a37d4819fb27440ed1439ca7d281fdecceb83b27e61a69745feb004d726a4",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 228
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "845452b9c8c96aa5ebb019681deb8dfd8488b569a7a6234c95a5a43bd3be5b01",
+      "a_entend_voisin": 426,
+      "voisin_entend_a": 0
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "84f3e5cdbc44e7b99dbf9222c61eba3c5d123e0fc519ff15c20b8f3693272565",
+      "a_entend_voisin": 497,
+      "voisin_entend_a": 824
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "8e5cfe0e607df04dd3d9211666f7bcf733b7ae57e14100db978e443b1ce45f49",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 1
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "8f435a056b7d16d30504c2abdd8c71d2073b6d130c0d11ccfab76e601bfdaabc",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 16
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "9190e48df9d30462d92867099437bbb2d9ec5aa9644f0e08040c136a9a00de82",
+      "a_entend_voisin": 32,
+      "voisin_entend_a": 118
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "987c4c775be9d468f4d6847a2e7f56f074c4290a25663dc7e0406ef47b83cb41",
+      "a_entend_voisin": 1378,
+      "voisin_entend_a": 393
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "a5abab8ecfaa3b56334c4932d1053dc98790f3c857e7cb297ff9b2e315370479",
+      "a_entend_voisin": 117,
+      "voisin_entend_a": 0
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "a6c9c96308d6d3c817373c8565a7715df3bcc06ae6b75b6da787b99ffb81c32e",
+      "a_entend_voisin": 3957,
+      "voisin_entend_a": 4665
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "a70db46e24e1dc62f2a215e2347503d26101abda3a2715e10839ac180e18177f",
+      "a_entend_voisin": 1,
+      "voisin_entend_a": 57
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "caca15dba92c54dd2e88962d8c78a43deafbd5946e07810c9fe15f998cdef52e",
+      "a_entend_voisin": 4,
+      "voisin_entend_a": 2634
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "cafe314d00e211f58af95ff3814421604c132cc919cc214abed96f2a415ecb79",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 66
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "cb80b5fec8497f811ed241874e07db87f7094c7c4ce6e2b197c8851037390274",
+      "a_entend_voisin": 20,
+      "voisin_entend_a": 11
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "cd3469a8ed11a119a20f163e7c472bd6f96a41d812bc1d71ac2d95dd56de8f71",
+      "a_entend_voisin": 6,
+      "voisin_entend_a": 144
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "d32ebb025c342d9c7781a8306e86a3ff12ff1ea7b7416f069be15af7986171e6",
+      "a_entend_voisin": 88,
+      "voisin_entend_a": 0
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "d6ab09c26d98870dc80492fa6f21ef3911bb27c3801b76f1f2eecc3a40c08030",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 11
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "d77d7a07b6fe41778ce93118070897309c0f2d31a434993521d0a3330e9ceed0",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 9
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "d9760de433099036d481a25b9236e7a159d32c710fba44830affb6f4920bd518",
+      "a_entend_voisin": 4,
+      "voisin_entend_a": 0
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "e3d3f4d7edd02aced3442b4ca77acb0824d9fcf1dc53cc42dca1ee0abe1cc0b1",
+      "a_entend_voisin": 12,
+      "voisin_entend_a": 0
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "e470a7fd67fae70698b24d67ac135e5d5e5020531adab635520d2f78cd49e17c",
+      "a_entend_voisin": 866,
+      "voisin_entend_a": 34
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "efbf0eea5c11c2ee2e538ba2eb22892044ea93ed7a44be70f737f90a18d62857",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 49
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "f8937fc67606a71d2b51ec5dfa03b13170de3624738fe33da79c1894ac25380f",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 24
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "f8b75223c654076698ce8f36cba672ef90f88edd6691ca96c95a18b145a95286",
+      "a_entend_voisin": 1751,
+      "voisin_entend_a": 8342
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "f947f082366511274779e2d11d17a1a4f1bf9323d92c401a935f20f4068685ee",
+      "a_entend_voisin": 964,
+      "voisin_entend_a": 527
+    },
+    {
+      "a": "be-ser-on0lg",
+      "voisin": "fc49bcd7ec774a6a579d012b13aec425f2762467aa88db50f24b2136086eece0",
+      "a_entend_voisin": 0,
+      "voisin_entend_a": 25
     }
   ]
 }

@@ -20,26 +20,52 @@
       <h1>Carte des relais</h1>
       <p>Positions <strong>approximatives</strong> des relais du réseau Tchiniss.net. Chaque zone colorée représente une position volontairement approchée, pas l'emplacement exact de l'antenne.</p>
 
-      <div class="filtres">
-        <div class="filtre-groupe">
-          <span class="filtre-titre">Statut</span>
-          <div id="filtre-statuts" class="filtre-options"></div>
+      <section class="panneau-carte" aria-label="Filtres et légende de la carte">
+        <div class="panneau-bloc">
+          <h2 class="panneau-titre">Statut</h2>
+          <div id="filtre-statuts" class="chips"></div>
+          <h2 class="panneau-titre">Fréquence</h2>
+          <div id="filtre-frequences" class="chips"></div>
         </div>
-        <div class="filtre-groupe">
-          <span class="filtre-titre">Fréquence</span>
-          <div id="filtre-frequences" class="filtre-options"></div>
-        </div>
-        <div class="filtre-groupe">
-          <span class="filtre-titre">Légende</span>
-          <div class="filtre-options">
-            <span class="filtre-item"><span class="dot" style="background: #a855f7"></span> Bridge 868 ↔ 433</span>
-            <span class="filtre-item"><span class="dot" style="background: #a855f7; box-shadow: 0 0 0 3px #ef4444"></span> Bridge avec un module en maintenance</span>
-            <span class="filtre-item"><span class="legende-trait"></span> Liaison radio dans les deux sens</span>
-            <span class="filtre-item"><span class="legende-trait legende-trait-pointille"></span> Liaison dans un seul sens</span>
+
+        <div class="panneau-bloc">
+          <h2 class="panneau-titre">Liaisons radio</h2>
+          <div class="chips">
+            <label class="chip">
+              <input type="checkbox" id="afficher-liens" checked>
+              <span class="legende-trait"></span>
+              Entre nos nodes
+            </label>
+            <label class="chip">
+              <input type="checkbox" id="afficher-structurants" checked>
+              <span class="legende-trait legende-trait-structurant"></span>
+              Voisins structurants
+            </label>
+            <label class="chip">
+              <input type="checkbox" id="afficher-voisins">
+              <span class="legende-trait legende-trait-voisin"></span>
+              Autres voisins
+            </label>
           </div>
-          <p class="liens-info" id="liens-info"></p>
+          <ul class="legende">
+            <li><span class="legende-trait legende-trait-neutre"></span> Trait plein : liaison dans les deux sens</li>
+            <li><span class="legende-trait legende-trait-neutre legende-trait-pointille"></span> Pointillé : un seul sens</li>
+          </ul>
         </div>
-      </div>
+
+        <div class="panneau-bloc">
+          <h2 class="panneau-titre">Légende</h2>
+          <ul class="legende">
+            <li><span class="dot dot-actif"></span> Actif : vert en 868, bleu en 433</li>
+            <li><span class="dot" style="background: #a855f7"></span> Bridge 868 ↔ 433</li>
+            <li><span class="dot dot-bridge-alerte"></span> Bridge avec un module en maintenance</li>
+            <li><span class="dot" style="background: #f59e0b"></span> Voisin structurant : relie des nodes isolés</li>
+            <li><span class="dot" style="background: #475569"></span> Voisin extérieur</li>
+          </ul>
+        </div>
+
+        <p class="panneau-pied" id="liens-info"></p>
+      </section>
 
       <div id="map"></div>
 

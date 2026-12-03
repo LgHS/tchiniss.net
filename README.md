@@ -117,6 +117,8 @@ La carte (`carte.html`) affiche les relais déclarés dans `data/relais.json`, u
 
 Sur la carte : trait rose plein pour une liaison entendue dans les deux sens, pointillé pour un seul sens, épaisseur selon le nombre de paquets. Au survol, le détail du nombre de paquets dans chaque sens. Un trait disparaît quand un de ses deux modules est masqué par les filtres.
 
+Le script récupère aussi les voisins directs (0 hop) hors réseau Tchiniss : répéteurs et salons uniquement, pas les compagnons, avec des positions arrondies à 3 décimales. Ils apparaissent en petits points gris foncé, reliés par des traits fins de la même couleur, masqués par défaut et affichables via la pastille « Autres voisins ». Un voisin est dit **structurant** (en jaune orangé, avec sa propre pastille pour l'afficher ou le masquer) quand il échange dans les deux sens avec des nodes Tchiniss qui ne s'entendent pas directement entre eux : c'est lui qui relie des parties de notre réseau qui seraient sinon isolées (ex : Lixhe, relié au reste via NL-LI-Eijsden RP409).
+
 L'API n'autorise pas les appels depuis le navigateur, d'où ce fichier généré à l'avance.
 
 ## Générateur de nom de module

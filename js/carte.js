@@ -17,6 +17,8 @@ const COULEUR_FREQUENCE_DEFAUT = "#9ca3af";
 
 const COULEUR_SITE_MULTIPLE = "#a855f7";
 const COULEUR_LIEN = "#db2777";
+const COULEUR_VOISIN = "#475569";
+const COULEUR_STRUCTURANT = "#f59e0b";
 const URL_ANALYZER_NODE = "https://analyzer.on8ar.eu/#/nodes/";
 const RAYON_PAR_DEFAUT_M = 700;
 const RAYON_MIN_PIXELS = 6;
@@ -80,9 +82,8 @@ function contenuRelais(relais, relaisParId, masquerLigneBridge) {
   if (relais.description) {
     html += `<br><br>${echapper(relais.description)}`;
   }
-  if (/^[0-9a-f]{64}$/i.test(relais.cle_publique || "")) {
-    html += `<br><a href="${URL_ANALYZER_NODE}${relais.cle_publique}" target="_blank" rel="noopener">Voir sur l'analyzer ON8AR</a>`;
-  }
+  const lien = lienAnalyzer(relais.cle_publique);
+  if (lien) html += `<br>${lien}`;
   return html;
 }
 
@@ -139,10 +140,22 @@ const ORDRE_STATUTS = ["projet", "déploiement", "actif", "test", "maintenance",
 let carteLeaflet = null;
 let entrees = []; // { membres: [relais...], cercle, couche, rayonBase }
 let traitsLiens = []; // { a: id, b: id, trait }
+let traitsExternes = []; // { a: id, cle: clé du voisin, trait }
+let pointsVoisins = new Map(); // clé du voisin -> point
+let structurants = new Set(); // clés des voisins qui relient nos îlots
 
-function creerCaseFiltre(groupe, valeur, libelle, couleur) {
+const LIBELLES_STATUTS = {
+  projet: "Projet",
+  déploiement: "Déploiement",
+  actif: "Actif",
+  test: "Test",
+  maintenance: "Maintenance",
+  "hors-service": "Hors service",
+};
+
+function creerCaseFiltre(groupe, valeur, libelle, classePastille, couleur) {
   const label = document.createElement("label");
-  label.className = "filtre-item";
+  label.className = "chip";
 
   const input = document.createElement("input");
   input.type = "checkbox";
@@ -152,14 +165,12 @@ function creerCaseFiltre(groupe, valeur, libelle, couleur) {
   input.addEventListener("change", appliquerFiltres);
   label.appendChild(input);
 
-  if (couleur) {
-    const pastille = document.createElement("span");
-    pastille.className = "dot";
-    pastille.style.background = couleur;
-    label.appendChild(pastille);
-  }
+  const pastille = document.createElement("span");
+  pastille.className = classePastille ? `dot ${classePastille}` : "dot";
+  if (couleur) pastille.style.background = couleur;
+  label.appendChild(pastille);
 
-  label.append(" " + libelle);
+  label.append(libelle);
   return label;
 }
 
@@ -175,12 +186,14 @@ function construireFiltres(listeRelais) {
   const conteneurFrequences = document.getElementById("filtre-frequences");
 
   statuts.forEach((statut) => {
-    conteneurStatuts.appendChild(creerCaseFiltre("statut", statut, statut, couleurStatut(statut)));
+    const libelle = LIBELLES_STATUTS[statut] || statut;
+    const pastille = statut === "actif" ? ["dot-actif", null] : [null, couleurStatut(statut)];
+    conteneurStatuts.appendChild(creerCaseFiltre("statut", statut, libelle, ...pastille));
   });
 
   frequences.forEach((freq) => {
     conteneurFrequences.appendChild(
-      creerCaseFiltre("frequence", String(freq), `${freq} MHz`, couleurFrequence(freq))
+      creerCaseFiltre("frequence", String(freq), `${freq} MHz`, null, couleurFrequence(freq))
     );
   });
 }
@@ -205,15 +218,30 @@ function appliquerFiltres() {
     basculerCouche(couche, visibles.length > 0);
   });
 
+  const caseLiens = document.getElementById("afficher-liens");
+  const afficherLiens = !caseLiens || caseLiens.checked;
   traitsLiens.forEach(({ a, b, trait }) => {
-    basculerCouche(trait, idsVisibles.has(a) && idsVisibles.has(b));
+    basculerCouche(trait, afficherLiens && idsVisibles.has(a) && idsVisibles.has(b));
   });
+
+  const caseVoisins = document.getElementById("afficher-voisins");
+  const afficherVoisins = !caseVoisins || caseVoisins.checked;
+  const caseStructurants = document.getElementById("afficher-structurants");
+  const afficherStructurants = !caseStructurants || caseStructurants.checked;
+  const voisinsVisibles = new Set();
+  traitsExternes.forEach(({ a, cle, trait }) => {
+    const typeAffiche = structurants.has(cle) ? afficherStructurants : afficherVoisins;
+    const visible = typeAffiche && idsVisibles.has(a);
+    if (visible) voisinsVisibles.add(cle);
+    basculerCouche(trait, visible);
+  });
+  pointsVoisins.forEach((point, cle) => basculerCouche(point, voisinsVisibles.has(cle)));
 }
 
 function basculerCouche(couche, visible) {
   if (visible && !carteLeaflet.hasLayer(couche)) {
     couche.addTo(carteLeaflet);
-    if (couche.bringToBack && traitsLiens.some((l) => l.trait === couche)) couche.bringToBack();
+    if (couche.options.derriere) couche.bringToBack();
   } else if (!visible && carteLeaflet.hasLayer(couche)) {
     carteLeaflet.removeLayer(couche);
   }
@@ -316,6 +344,7 @@ function dessinerLiens(donnees, relaisParId) {
         weight: 1 + Math.min(1, Math.log10(total + 1) / 3),
         opacity: 0.8,
         dashArray: dansLesDeuxSens ? null : "3 5",
+        derriere: true,
       }
     )
       .addTo(carteLeaflet)
@@ -325,6 +354,8 @@ function dessinerLiens(donnees, relaisParId) {
     traitsLiens.push({ a: lien.a, b: lien.b, trait });
   });
 
+  dessinerVoisinsExternes(donnees, relaisParId);
+
   const info = document.getElementById("liens-info");
   if (info && donnees.genere_le) {
     const date = new Date(donnees.genere_le);
@@ -333,7 +364,99 @@ function dessinerLiens(donnees, relaisParId) {
   appliquerFiltres();
 }
 
+function lienAnalyzer(cle) {
+  if (!/^[0-9a-f]{64}$/i.test(cle || "")) return "";
+  return `<a href="${URL_ANALYZER_NODE}${cle}" target="_blank" rel="noopener">Voir sur l'analyzer ON8AR</a>`;
+}
+
+// Regroupe nos nodes en îlots reliés directement entre eux (liens internes).
+function ilotsInternes(liens) {
+  const parent = new Map();
+  const racine = (x) => {
+    if (!parent.has(x)) parent.set(x, x);
+    while (parent.get(x) !== x) x = parent.get(x);
+    return x;
+  };
+  liens.forEach((l) => parent.set(racine(l.a), racine(l.b)));
+  return racine;
+}
+
+// Un voisin est structurant s'il échange dans les deux sens avec des nodes
+// de nos îlots différents : il relie des parties de notre réseau qui seraient
+// sinon isolées les unes des autres.
+function voisinsStructurants(donnees) {
+  const ilot = ilotsInternes(donnees.liens || []);
+  const ilotsParVoisin = new Map();
+  (donnees.liens_externes || []).forEach((l) => {
+    if (l.a_entend_voisin === 0 || l.voisin_entend_a === 0) return;
+    if (!ilotsParVoisin.has(l.voisin)) ilotsParVoisin.set(l.voisin, new Set());
+    ilotsParVoisin.get(l.voisin).add(ilot(l.a));
+  });
+  return new Set([...ilotsParVoisin].filter(([, ilots]) => ilots.size >= 2).map(([cle]) => cle));
+}
+
+function dessinerVoisinsExternes(donnees, relaisParId) {
+  traitsExternes = [];
+  pointsVoisins = new Map();
+  const voisinParCle = new Map((donnees.voisins || []).map((v) => [v.cle, v]));
+  structurants = voisinsStructurants(donnees);
+
+  voisinParCle.forEach((voisin, cle) => {
+    const cleStructurant = structurants.has(cle);
+    const point = L.circleMarker([voisin.lat, voisin.lon], {
+      radius: cleStructurant ? 5 : 3,
+      color: "#ffffff",
+      weight: 1,
+      fillColor: cleStructurant ? COULEUR_STRUCTURANT : COULEUR_VOISIN,
+      fillOpacity: 1,
+    })
+      .bindTooltip(echapper(voisin.nom))
+      .bindPopup(
+        `<strong>${echapper(voisin.nom)}</strong><br>` +
+          (cleStructurant
+            ? "Voisin structurant : relie des nodes Tchiniss qui ne s'entendent pas directement"
+            : "Voisin direct hors réseau Tchiniss") +
+          `<br>${lienAnalyzer(cle)}`
+      );
+    pointsVoisins.set(cle, point);
+  });
+
+  (donnees.liens_externes || []).forEach((lien) => {
+    const relais = relaisParId.get(lien.a);
+    const voisin = voisinParCle.get(lien.voisin);
+    if (!relais || !voisin) return;
+
+    const dansLesDeuxSens = lien.a_entend_voisin > 0 && lien.voisin_entend_a > 0;
+    const cleStructurant = structurants.has(lien.voisin) && dansLesDeuxSens;
+    const trait = L.polyline(
+      [
+        [relais.position.lat, relais.position.lon],
+        [voisin.lat, voisin.lon],
+      ],
+      {
+        color: cleStructurant ? COULEUR_STRUCTURANT : COULEUR_VOISIN,
+        weight: cleStructurant ? 2 : 1,
+        opacity: cleStructurant ? 0.9 : 0.6,
+        dashArray: dansLesDeuxSens ? null : "2 4",
+        derriere: true,
+      }
+    ).bindTooltip(
+      [
+        `<strong>${echapper(relais.nom)}</strong> &harr; <strong>${echapper(voisin.nom)}</strong>`,
+        `${echapper(relais.nom)} entend ${echapper(voisin.nom)} : ${lien.a_entend_voisin} paquets`,
+        `${echapper(voisin.nom)} entend ${echapper(relais.nom)} : ${lien.voisin_entend_a} paquets`,
+        `Sur les ${donnees.fenetre_jours} derniers jours`,
+      ].join("<br>"),
+      { sticky: true }
+    );
+    traitsExternes.push({ a: lien.a, cle: lien.voisin, trait });
+  });
+}
+
 function chargerLiens(relaisParId) {
+  ["afficher-liens", "afficher-structurants", "afficher-voisins"].forEach((id) =>
+    document.getElementById(id)?.addEventListener("change", appliquerFiltres)
+  );
   fetch("data/liens.json")
     .then((reponse) => (reponse.ok ? reponse.json() : null))
     .then((donnees) => {
